@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zorphea Compliance — DPDP Readiness Intake & Instant Estimate</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#090f1d'
+            },
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Smooth progress bar transition */
+    #progressFill {
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    /* Custom scrollbar for step pills on small phones */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Tactile card selection states */
+    .select-card {
+      transition: all 0.18s ease;
+    }
+    .select-card.active {
+      border-color: #0f766e;
+      background-color: #f0fdfa;
+      box-shadow: 0 0 0 1px #0f766e, 0 4px 12px -2px rgba(15, 118, 110, 0.12);
+    }
+    .chip-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* Smooth accordion arrow */
+    details[open] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-chevron {
+      transition: transform 0.2s ease;
+    }
+
+    /* Toast animation */
+    #toast {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* Clean Print / PDF Brief Styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      main {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- ==================== STICKY TOP HEADER & PROGRESS BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-navy-900 text-white shadow-md no-print">
+    <div class="max-w-4xl mx-auto px-4 pt-3 pb-2.5">
+      <!-- Top Row: Brand & Percentage -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="text-xs sm:text-sm font-extrabold tracking-wider uppercase text-white leading-tight">
+              ZORPHEA COMPLIANCE
+            </div>
+            <div class="text-[11px] text-slate-300 truncate">
+              DPDP Act 2023 &amp; Rules 2025 Intake • 13 May 2027 Compliance Date
+            </div>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <span id="progressPercentText" class="text-sm sm:text-base font-bold text-teal-400">15%</span>
+          <span class="block text-[10px] uppercase tracking-wider text-slate-400 leading-none">Complete</span>
+        </div>
+      </div>
+
+      <!-- Smooth Animated Progress Track -->
+      <div class="w-full h-1.5 bg-slate-700/80 rounded-full overflow-hidden mt-2.5">
+        <div id="progressFill" class="h-full bg-gradient-to-r from-teal-400 to-emerald-400 rounded-full" style="width: 15%;"></div>
+      </div>
+
+      <!-- Clickable Step Pills -->
+      <nav aria-label="Intake steps" class="flex items-center gap-1.5 sm:gap-2 mt-2.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-step="1" onclick="goToStep(1)" class="step-pill shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+          <span class="pill-num w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">1</span>
+          <span>Industry Stream</span>
+        </button>
+        <button type="button" data-step="2" onclick="goToStep(2)" class="step-pill shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+          <span class="pill-num w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">2</span>
+          <span>Scale &amp; Branches</span>
+        </button>
+        <button type="button" data-step="3" onclick="goToStep(3)" class="step-pill shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+          <span class="pill-num w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">3</span>
+          <span>Workflows &amp; Vendors</span>
+        </button>
+        <button type="button" data-step="4" onclick="goToStep(4)" class="step-pill shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors">
+          <span class="pill-num w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">4</span>
+          <span>Estimate &amp; Connect</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== PRINT-ONLY EXECUTIVE HEADER ==================== -->
+  <div class="hidden print-only border-b-2 border-navy-900 pb-3 mb-5 px-2">
+    <div class="flex justify-between items-end">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-widest text-brand-700">Zorphea Compliance</div>
+        <h1 class="text-xl font-extrabold text-navy-900">DPDP Readiness Intake &amp; Institutional Estimate</h1>
+        <p class="text-[11px] text-slate-500 mt-0.5">Aligned with DPDP Act 2023 &amp; Rules 2025 (operational compliance date: 13 May 2027)</p>
+      </div>
+      <div class="text-right text-xs text-slate-600">
+        <div>compliance.zorphea.in</div>
+        <div>Sales@zorphea.in | +91 7718995120</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 pt-5 pb-32">
+
+    <!-- STEP 1: INDUSTRY STREAM & STARTING SCOPE -->
+    <section id="step-1" class="step-section space-y-6">
+      <div>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-100 mb-2">
+          Step 1 of 4
+        </span>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-navy-900 tracking-tight">Select Your Industry Stream</h1>
+        <p class="text-sm text-slate-600 mt-1">Get a plain-English breakdown of what DPDP compliance covers and an instant transparent estimate—no jargon, no obligation.</p>
+      </div>
+
+      <!-- 5 Separate Industry Stream Radio Cards -->
+      <div id="streamCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Preferred Starting Point -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-navy-900">Preferred Starting Point</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Choose how your organization wants to begin DPDP operational readiness.</p>
+        </div>
+        <div id="startingPointCards" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Plain-English Expandable "What's Included?" Preview -->
+        <details id="step1IncludedAccordion" class="rounded-xl border border-brand-100 bg-brand-50/50 overflow-hidden">
+          <summary class="flex items-center justify-between gap-2 px-3.5 py-2.5 cursor-pointer select-none text-xs font-bold text-brand-800 hover:bg-brand-50 transition-colors">
+            <span id="step1IncludedTitle">What's included in this selection?</span>
+            <svg class="accordion-chevron w-4 h-4 text-brand-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </summary>
+          <div id="step1IncludedBody" class="px-3.5 pb-3 pt-1 text-xs text-slate-700 space-y-1.5 border-t border-brand-100/80 bg-white/70">
+            <!-- Populated by JS -->
+          </div>
+        </details>
+
+        <!-- Ongoing Monthly vDPO Retainer Toggle -->
+        <div class="pt-3 border-t border-slate-100 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold text-navy-900">Add Ongoing Monthly vDPO Retainer <span class="text-xs font-normal text-slate-400">(Optional)</span></div>
+              <div class="text-xs text-slate-500">External compliance point of contact, data-principal rights tracking &amp; ongoing new vendor reviews.</div>
+            </div>
+            <button type="button" id="vdpoToggleBtn" role="switch" aria-checked="false" onclick="toggleVdpo()"
+              class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-300 transition-colors duration-200 focus:outline-none">
+              <span id="vdpoToggleKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 translate-x-0"></span>
+            </button>
+          </div>
+
+          <!-- Monthly vs Annual Prepaid 10% Off Toggle -->
+          <div id="vdpoBillingWrap" class="hidden bg-slate-50 rounded-xl p-3 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="text-xs font-medium text-slate-700">
+              vDPO Billing Preference <span class="text-brand-700 font-semibold">(Save 10% on Annual Prepaid)</span>
+            </div>
+            <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 self-start sm:self-auto">
+              <button type="button" id="billMonthlyBtn" onclick="setVdpoBilling('monthly')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all bg-white text-navy-900 shadow-sm">
+                Monthly
+              </button>
+              <button type="button" id="billAnnualBtn" onclick="setVdpoBilling('annual')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-600">
+                Annual Prepaid (-10%)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Scope Boundary Footnote -->
+      <p class="text-[11px] text-slate-500 leading-relaxed px-1">
+        <strong class="text-slate-700">Operational Consulting Scope:</strong> Zorphea Compliance delivers practical DPDP documentation, consent workflows, vendor DPA templates, and advisory reviews—not licensed advocate services or formal legal opinions.
+      </p>
+
+      <!-- Step 1 Navigation -->
+      <div class="flex justify-end pt-1 no-print">
+        <button type="button" onclick="goToStep(2)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition-colors">
+          <span>Continue to Scale &amp; Branches</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: STREAM-SPECIFIC SCALE, COUNTS & BRANCHES -->
+    <section id="step-2" class="step-section hidden space-y-6">
+      <div>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-100 mb-2">
+          Step 2 of 4 • <span id="step2StreamBadge" class="ml-1">Preschool &amp; K–12 School</span>
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 tracking-tight">Scale, Counts &amp; Branches</h2>
+        <p class="text-sm text-slate-600 mt-1">Provide your operational size so we can calculate your exact slab, multi-branch pricing, and included vendor DPA allowance.</p>
+      </div>
+
+      <!-- Dynamic Stream-Specific Scale Form Container -->
+      <div id="step2DynamicContainer" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
+        <!-- Rendered dynamically by JS based on state.stream -->
+      </div>
+
+      <!-- Step 2 Navigation -->
+      <div class="flex items-center justify-between gap-3 pt-2 no-print">
+        <button type="button" onclick="goToStep(1)" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" /></svg>
+          <span>Back</span>
+        </button>
+        <button type="button" onclick="goToStep(3)" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition-colors">
+          <span>Continue to Workflows &amp; Vendors</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 3: STREAM-SPECIFIC WORKFLOWS, VENDORS & OTHERS -->
+    <section id="step-3" class="step-section hidden space-y-6">
+      <div>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-100 mb-2">
+          Step 3 of 4 • <span id="step3StreamBadge" class="ml-1">Preschool &amp; K–12 School</span>
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 tracking-tight">Data Workflows, Vendors &amp; Add-Ons</h2>
+        <p class="text-sm text-slate-600 mt-1">Select the apps, forms, and touchpoints handling personal data across your operations.</p>
+      </div>
+
+      <!-- Touchpoints Checkboxes -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-navy-900">Active Data Touchpoints</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Tap all that apply—helps us tailor your consent notices accurately.</p>
+        </div>
+        <div id="workflowCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- External Software / Data Vendors -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-navy-900">External Software &amp; Data Vendors</h3>
+            <p id="vendorHintText" class="text-xs text-slate-500 mt-0.5">e.g., parent/daily-update app, billing software, payment gateway, CCTV cloud storage, GPS/RFID, payroll/HR.</p>
+          </div>
+          <span id="includedDpaBadge" class="self-start sm:self-auto inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-100">
+            Included in tier: 5 DPAs
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <div class="flex items-center gap-2 shrink-0">
+            <input type="number" id="vendorCountInput" min="0" max="100" value="4" oninput="updateVendorCount(this.value)"
+              class="w-28 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-navy-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none" />
+            <span class="text-xs text-slate-500 font-medium">vendors</span>
+          </div>
+          <div id="extraDpaNote" class="text-xs text-slate-600">
+            Within your included tier allowance.
+          </div>
+        </div>
+
+        <!-- Shown only when startingPoint === 'quickkit' -->
+        <div id="quickKitDpaBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3.5 space-y-2.5">
+          <div class="text-xs text-amber-900 leading-relaxed">
+            <strong>Heads-up:</strong> The Fast-Track Quick-Kit covers privacy &amp; consent notices only—it does not include vendor DPA templates by default.
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-amber-950 cursor-pointer">
+              <input type="checkbox" id="quickKitAddDpasCheck" onchange="toggleQuickKitDpas(this.checked)" class="h-4 w-4 rounded border-amber-400 text-brand-600 focus:ring-brand-600" />
+              <span id="quickKitAddDpasLabel">Add vendor DPA templates (+₹4,000/vendor)</span>
+            </label>
+            <button type="button" onclick="selectStartingPoint('full'); renderStep3();" class="self-start sm:self-auto text-xs font-bold text-brand-700 underline underline-offset-2 hover:text-brand-800">
+              Switch to Full Pack (bundled DPAs)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Add-Ons & Existing Docs -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-navy-900">Optional Add-Ons &amp; Existing Paperwork</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Add dedicated training or high-risk impact assessments, and flag any documents already in place.</p>
+        </div>
+        <div class="space-y-2.5">
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 cursor-pointer transition-colors">
+            <input type="checkbox" id="addonBriefingCheck" onchange="toggleAddon('briefing', this.checked)"
+              class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-600" />
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-navy-900">Dedicated 60-Min Live Staff Workshop &amp; Q&amp;A</span>
+                <span id="addonBriefingPrice" class="text-xs font-bold text-brand-700">+₹10,000</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Formal recorded awareness workshop, slide deck &amp; attendance log (Online or On-Site in Pune). <em>Note: Full Pack already includes a quick written guide &amp; 1-time handover briefing.</em></p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 cursor-pointer transition-colors">
+            <input type="checkbox" id="addonDpiaCheck" onchange="toggleAddon('dpia', this.checked)"
+              class="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-600" />
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-navy-900">Standalone DPIA (Biometrics / Live Tracking / Infirmary / High-Volume Screening)</span>
+                <span id="addonDpiaPrice" class="text-xs font-bold text-brand-700">+₹20,000</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Structured Data Protection Impact Assessment for high-risk automated, child-tracking, or biometric processing.</p>
+            </div>
+          </label>
+        </div>
+
+        <div class="pt-2">
+          <label class="block text-xs font-semibold text-slate-700 mb-2">Existing Documents Available to Review <span class="text-slate-400 font-normal">(Optional)</span></label>
+          <div id="existingDocsChips" class="flex flex-wrap gap-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="pt-1">
+          <label for="customNotesInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Additional Notes / Custom Requirements</label>
+          <textarea id="customNotesInput" rows="3" oninput="updateField('customNotes', this.value)"
+            placeholder="e.g., admission cycle deadline, state circulars to align with, specific vendor names, multiple trusts, custom regional languages..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none"></textarea>
+        </div>
+      </div>
+
+      <!-- Step 3 Navigation -->
+      <div class="flex items-center justify-between gap-3 pt-2 no-print">
+        <button type="button" onclick="goToStep(2)" class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" /></svg>
+          <span>Back</span>
+        </button>
+        <button type="button" onclick="goToStep(4)" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm transition-colors">
+          <span>View Estimate &amp; Connect</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 4: DETAILS TO CONNECT & INSTANT TRANSPARENT ESTIMATE -->
+    <section id="step-4" class="step-section hidden space-y-6">
+      <div class="no-print">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-100 mb-2">
+          Step 4 of 4 • Final Review
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 tracking-tight">Details to Connect &amp; Instant Estimate</h2>
+        <p class="text-sm text-slate-600 mt-1">Review your clear scope summary and itemized estimate below, then share it directly with Zorphea Compliance.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: What's Included + Contact Details -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Plain-English What's Included Summary Card -->
+          <div class="bg-white rounded-2xl border border-brand-100 p-4 sm:p-5 shadow-sm print-card">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2 mb-3">
+              <h3 class="text-sm font-bold text-navy-900">What's Included — At a Glance</h3>
+              <span id="estIncludedPackBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-700 border border-brand-100">Full Pack</span>
+            </div>
+            <ul id="step4IncludedList" class="space-y-2 text-xs text-slate-700">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+
+          <!-- Contact Details Form -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4 print-card">
+            <h3 class="text-base font-bold text-navy-900 border-b border-slate-100 pb-2.5">Details to Connect</h3>
+
+            <!-- Validation Banner (Hidden by default) -->
+            <div id="validationBanner" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-700 font-medium">
+              Please complete all required fields highlighted in red before sending your intake.
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="sm:col-span-2">
+                <label for="orgName" class="block text-xs font-semibold text-slate-700 mb-1">Organization / Institution / Legal Entity Name <span class="text-red-500">*</span></label>
+                <input type="text" id="orgName" oninput="updateContact('orgName', this.value)" placeholder="e.g., Horizon Preschool / Apex Hospital"
+                  class="contact-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none" />
+                <p class="err-msg hidden text-[11px] text-red-600 mt-1">Organization name is required.</p>
+              </div>
+
+              <div>
+                <label for="contactName" class="block text-xs font-semibold text-slate-700 mb-1">Primary Contact Full Name <span class="text-red-500">*</span></label>
+                <input type="text" id="contactName" oninput="updateContact('contactName', this.value)" placeholder="e.g., Meera Kulkarni"
+                  class="contact-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none" />
+                <p class="err-msg hidden text-[11px] text-red-600 mt-1">Full name is required.</p>
+              </div>
+
+              <div>
+                <label for="designation" class="block text-xs font-semibold text-slate-700 mb-1">Designation / Role <span class="text-red-500">*</span></label>
+                <input type="text" id="designation" oninput="updateContact('designation', this.value)" placeholder="e.g., Founder, Director, Principal, Trustee"
+                  class="contact-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none" />
+                <p class="err-msg hidden text-[11px] text-red-600 mt-1">Designation is required.</p>
+              </div>
+
+              <div>
+                <label for="email" class="block text-xs font-semibold text-slate-700 mb-1">Official Email Address <span class="text-red-500">*</span></label>
+                <input type="email" id="email" oninput="updateContact('email', this.value)" placeholder="director@organization.in"
+                  class="contact-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none" />
+                <p class="err-msg hidden text-[11px] text-red-600 mt-1">Enter a valid email address.</p>
+              </div>
+
+              <div>
+                <label for="phone" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp / Mobile Number <span class="text-red-500">*</span></label>
+                <input type="tel" id="phone" oninput="updateContact('phone', this.value)" placeholder="+91 98XXXXXXXX"
+                  class="contact-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none" />
+                <p class="err-msg hidden text-[11px] text-red-600 mt-1">Enter a valid 10-digit mobile number.</p>
+              </div>
+
+              <div>
+                <label for="cityState" class="block text-xs font-semibold text-slate-700 mb-1">City &amp; State <span class="text-red-500">*</span></label>
+                <input type="text" id="cityState" oninput="updateContact('cityState', this.value)" placeholder="e.g., Pune, Maharashtra"
+                  class="contact-input w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none" />
+                <p class="err-msg hidden text-[11px] text-red-600 mt-1">City &amp; State is required.</p>
+              </div>
+
+              <div>
+                <label for="website" class="block text-xs font-semibold text-slate-700 mb-1">Website URL <span class="text-slate-400 font-normal">(Optional)</span></label>
+                <input type="url" id="website" oninput="updateContact('website', this.value)" placeholder="https://www.organization.in"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none" />
+              </div>
+
+              <div>
+                <label for="connectChannel" class="block text-xs font-semibold text-slate-700 mb-1">Preferred Channel to Connect</label>
+                <select id="connectChannel" onchange="updateContact('connectChannel', this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none">
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Phone Call">Phone Call</option>
+                  <option value="Email">Email</option>
+                  <option value="20-Min Face-to-Face Walkthrough (Pune)">20-Min Face-to-Face Walkthrough (Pune)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="timeSlot" class="block text-xs font-semibold text-slate-700 mb-1">Preferred Time Slot</label>
+                <select id="timeSlot" onchange="updateContact('timeSlot', this.value)"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-navy-900 bg-white focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 outline-none">
+                  <option value="Morning (10 AM – 1 PM)">Morning (10 AM – 1 PM)</option>
+                  <option value="Afternoon (2 PM – 5 PM)">Afternoon (2 PM – 5 PM)</option>
+                  <option value="Evening (5 PM – 7 PM)">Evening (5 PM – 7 PM)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Estimate Summary & CTAs -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-navy-900 text-white rounded-2xl p-5 shadow-md space-y-4 print-card">
+            <div class="flex items-start justify-between gap-2 border-b border-slate-700/80 pb-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Instant Transparent Estimate</div>
+                <div id="estStreamLabel" class="text-sm font-bold text-white mt-0.5">Preschool &amp; K–12 School • Full Pack</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-md bg-slate-800 text-[10px] font-semibold text-slate-300 border border-slate-700">INR</span>
+            </div>
+
+            <!-- Itemized Breakdown -->
+            <div id="estimateBreakdown" class="space-y-2 text-xs">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Total Payable Box -->
+            <div class="pt-3 border-t border-slate-700/80 space-y-1.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-300">Estimated One-Time Total</span>
+                <span id="estOneTimeTotal" class="text-xl font-extrabold text-teal-400">₹52,150</span>
+              </div>
+              <div id="estSavingsPillWrap" class="hidden">
+                <span id="estSavingsPill" class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold border border-emerald-400/30">
+                  Saving ₹8,000 with Centralized Multi-Branch Bundle
+                </span>
+              </div>
+              <div id="estVdpoRow" class="hidden flex items-baseline justify-between gap-2 text-xs pt-1">
+                <span id="estVdpoLabel" class="text-slate-300">Ongoing vDPO Retainer</span>
+                <span id="estVdpoValue" class="font-bold text-white">₹12,000 / mo</span>
+              </div>
+              <div class="text-[11px] text-slate-400 pt-1">
+                *All quoted fees are <strong class="text-slate-200">+ applicable taxes</strong>.
+              </div>
+            </div>
+
+            <!-- Commercial Guardrails & Independent Scope Notice -->
+            <div class="bg-slate-800/70 rounded-xl p-3 text-[11px] text-slate-300 space-y-1.5 border border-slate-700/60 leading-relaxed">
+              <p><strong class="text-white">Payment Schedule:</strong> <span id="estPaymentTerms">50% advance on work order confirmation, 50% prior to final editable handover.</span></p>
+              <p><strong class="text-white">10% True-Up Clause:</strong> Fees reflect declared scale; if actual active records during discovery exceed declared counts by &gt;10%, the slab difference applies prior to final handover.</p>
+              <p><strong class="text-white">Independent Consulting Scope:</strong> Zorphea Compliance delivers operational DPDP documentation, notices, workflows, vendor DPA templates, and advisory reviews—not licensed advocate services or formal legal opinions. Your legal advisor can review any custom contract clauses if required.</p>
+            </div>
+          </div>
+
+          <!-- Submission & Export Action Buttons -->
+          <div class="space-y-2.5 no-print">
+            <button type="button" onclick="submitWhatsApp()"
+              class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              <span>Send Intake on WhatsApp (+91 7718995120)</span>
+            </button>
+
+            <button type="button" onclick="submitEmail()"
+              class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" /></svg>
+              <span>Send via Email (Sales@zorphea.in)</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="copyIntakeSummary()"
+                class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" /></svg>
+                <span>Copy Summary</span>
+              </button>
+              <button type="button" onclick="window.print()"
+                class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" /></svg>
+                <span>Print / Save PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-1 no-print">
+            <button type="button" onclick="goToStep(3)" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-navy-900">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" /></svg>
+              <span>Back to Workflows &amp; Vendors</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FLOATING LIVE ESTIMATE BAR (STEPS 2 & 3) ==================== -->
+  <div id="floatingBar" class="hidden fixed bottom-0 inset-x-0 z-30 bg-navy-900/95 backdrop-blur border-t border-slate-700 text-white px-4 py-3 shadow-lg no-print">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Live Estimate (+ Taxes)</div>
+        <div class="flex items-baseline gap-2 flex-wrap">
+          <span id="floatOneTime" class="text-base sm:text-lg font-extrabold text-teal-400">₹52,150</span>
+          <span id="floatSavings" class="hidden text-[11px] font-semibold text-emerald-300"></span>
+          <span id="floatVdpo" class="text-xs text-slate-300 hidden">+ ₹12,000/mo vDPO</span>
+        </div>
+      </div>
+      <button type="button" onclick="goToStep(4)" class="shrink-0 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors">
+        Review &amp; Connect →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-navy-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xl border border-slate-700 opacity-0 pointer-events-none translate-y-2 no-print">
+    Intake summary copied to clipboard!
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // Format INR with Indian comma grouping (e.g., ₹1,07,400)
+    const inrFormatter = new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0
+    });
+    function formatINR(num) {
+      return inrFormatter.format(Math.round(num || 0));
+    }
+
+    // Safe attribute/HTML escaper for free-text fields
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Stream metadata, touchpoints & plain-English included bullets
+    const STREAMS = {
+      school: {
+        id: 'school',
+        name: 'Preschool & K–12 School',
+        sub: 'Preschool, Daycare, CBSE, ICSE, IB, State Board',
+        vendorHint: 'e.g., parent/daily-update app, billing software, payment gateway, CCTV cloud storage, GPS/RFID, payroll/HR.',
+        workflows: [
+          'Parent / Daily Update App',
+          'Billing / Fee Payment Software',
+          'Classroom Photos & Social Media',
+          'Live CCTV Viewing (Parent Access)',
+          'Campus CCTV Monitoring',
+          'WhatsApp Parent Broadcasts',
+          'Admission & Health / Immunization KYC',
+          'School ERP',
+          'Bus GPS / RFID',
+          'Biometric Gate / Attendance',
+          'LMS / EdTech App',
+          'APAAR ID Records'
+        ],
+        includedFull: [
+          ['Consent & Admission Updates', 'Updated admission form clauses, separate opt-ins for photos, WhatsApp groups, social media & live CCTV viewing, plus withdrawal notices (Rule 3 & Rule 10 verifiable parental consent).'],
+          ['Vendor & Software Checks', 'Permission & retention review across parent apps, billing software & core third-party tools, with bundled vendor DPA/addenda templates.'],
+          ['Policies & Website Updates', 'Updated privacy policy, child-record retention/deletion rules, RoPA, breach response SOP & parent grievance escalation process.'],
+          ['Rollout & Quick Staff Guide', 'Simple onboarding checklist, teacher/admin Q&A sheet on parent questions & a 1-time handover walkthrough across active branches.']
+        ]
+      },
+      college: {
+        id: 'college',
+        name: 'College / University',
+        sub: 'Jr. College, Degree, Engg, MBA, Autonomous, Private Univ.',
+        vendorHint: 'e.g., campus ERP, LMS, exam proctoring, placement portal, payment gateway, biometric vendor, alumni CRM.',
+        workflows: [
+          'Placement Cell CV Sharing', 'Hostel / Biometric Attendance', 'Online Exam Proctoring',
+          'Campus ERP & LMS', 'Campus Infirmary', 'ABC / APAAR ID',
+          'Alumni CRM & Donations', 'CCTV'
+        ],
+        includedFull: [
+          ['Dual-Track Consent Notices', 'Separate Rule 3 & Rule 10 workflows for under-18 entrants (verifiable parental consent) and 18+ students across admissions & placements.'],
+          ['Vendor & Portal DPAs', 'Data-sharing review & DPA templates for campus ERP, LMS, proctoring platforms, payment gateways & external recruiters.'],
+          ['Governance & Policies', 'Privacy notice, retention/erasure schedule, alumni/placement opt-ins, RoPA, breach response SOP & grievance redressal flow.'],
+          ['Department Handover Guide', 'Simple compliance playbook & 1-time handover walkthrough for admissions, exam cell & placement coordinators.']
+        ]
+      },
+      healthcare: {
+        id: 'healthcare',
+        name: 'Healthcare',
+        sub: 'Clinic, Diagnostic Lab, Polyclinic, Hospital, Chain',
+        vendorHint: 'e.g., EMR/HMS software, lab LIS, WhatsApp report tool, payment gateway, TPA portal, cloud PACS, payroll.',
+        workflows: [
+          'WhatsApp Lab Reports', 'Paediatric / Minor Patients (<18)', 'EMR / HMS Software',
+          'TPA / Insurance Sharing', 'Telemedicine Consults', 'Home Sample Collection',
+          'Biometrics / CCTV'
+        ],
+        includedFull: [
+          ['Patient & Minor Consent Forms', 'Clear intake notices covering diagnostics, WhatsApp report delivery, telemedicine & verifiable parental consent for minor patients.'],
+          ['Vendor & Lab Processor DPAs', 'Processor mapping & DPA/addenda templates for EMR/HMS, lab software, home-collection partners & diagnostic IT vendors.'],
+          ['Policies & Retention Matrix', 'Website privacy notice, medical-record retention/purge alignment, RoPA, breach SOP & patient grievance channel.'],
+          ['Front-Desk Rollout Guide', 'Practical reception & phlebotomy team handout plus a 1-time onboarding walkthrough.']
+        ]
+      },
+      hospitality: {
+        id: 'hospitality',
+        name: 'Hospitality',
+        sub: 'Hotels, Resorts, Restaurant / Cafe / Cloud Kitchen Chains',
+        vendorHint: 'e.g., PMS, channel manager/OTAs, POS/billing, Wi-Fi captive portal, WhatsApp/loyalty CRM, CCTV cloud, payroll.',
+        workflows: [
+          'PMS & Channel Manager / OTAs', 'POS & Billing', 'Captive Guest Wi-Fi',
+          'Spa / Health & Dietary Intake', 'CCTV Monitoring', 'Loyalty CRM & WhatsApp Promo Blasts'
+        ],
+        includedFull: [
+          ['Guest & Marketing Consents', 'Check-in ID privacy notices, spa/dietary intake clauses, captive Wi-Fi terms & separable opt-ins for WhatsApp/loyalty promotions.'],
+          ['PMS, POS & Vendor DPAs', 'Data-sharing checks & DPA/addenda templates covering PMS, booking engines, POS, Wi-Fi vendors & CRM tools.'],
+          ['ID Handling & Retention SOPs', 'Rules for photocopy/WhatsApp ID deletion, Form C register boundaries, RoPA, breach SOP & guest grievance desk.'],
+          ['Front-Office Handover Guide', 'Quick-reference sheet for reception/floor staff & a 1-time onboarding walkthrough.']
+        ]
+      },
+      recruitment: {
+        id: 'recruitment',
+        name: 'Recruitment & Staffing',
+        sub: 'Boutique Agency, Staffing Firm, Contract Payroll, RPO',
+        vendorHint: 'e.g., ATS software, job portals, BGV agencies, contract payroll tools, WhatsApp API, cloud drives, HRMS.',
+        workflows: [
+          'ATS Software', 'Job Portals (Naukri / LinkedIn)', 'Local Excel / WhatsApp Resume Sharing',
+          'Third-Party BGV Vendors', 'Contract Payroll Software', 'Enterprise Client Mandatory DPA / Security Questionnaire'
+        ],
+        includedFull: [
+          ['Candidate Consent & Notices', 'DPDP-ready applicant privacy notices, resume retention/withdrawal clauses & separate consent for BGV or cross-client sharing.'],
+          ['Vendor & Client DPA Pack', 'Templates covering BGV/ATS/payroll processors plus readiness responses for enterprise client security questionnaires.'],
+          ['Database Hygiene & SOPs', 'Resume retention/purge schedule covering local Excel/WhatsApp workflows, RoPA, breach SOP & grievance contact.'],
+          ['Recruiter Team Playbook', 'Simple candidate-handling rules & a 1-time handover walkthrough for sourcing teams.']
+        ]
+      }
+    };
+
+    const STARTING_POINTS = [
+      { id: 'full', title: 'Full DPDP Implementation Pack', badge: 'Recommended', desc: 'Complete notices, consent clauses, RoPA, bundled Vendor DPAs & Breach SOP.' },
+      { id: 'quickkit', title: 'Fast-Track Quick-Kit', badge: '48 Hours', desc: 'Starter privacy & consent notices plus grievance contact (vendor DPAs excluded).' },
+      { id: 'audit', title: 'Pre-Implementation Diagnostic Audit', badge: '3 Working Days', desc: 'Website, forms & top-3 vendor gap report (100% credited on upgrade within 14 days).' },
+      { id: 'vdpo_only', title: 'Ongoing Virtual DPO (vDPO) Only', badge: 'Retainer', desc: 'Designated external compliance contact, rights SLA tracking & vendor vetting.' }
+    ];
+
+    const EXISTING_DOC_OPTIONS = [
+      'Starting fresh / None yet',
+      'Admission / Intake Forms',
+      'Website Privacy Policy',
+      'Vendor Contracts',
+      'Internal Staff HR Policy'
+    ];
+
+    // Centralized Application State (neutral public defaults)
+    const state = {
+      currentStep: 1,
+      stream: 'school',
+      startingPoint: 'full',
+      addVdpo: false,
+      vdpoBilling: 'monthly', // 'monthly' | 'annual'
+
+      // Stream 1: Preschool & K-12 School
+      school: {
+        board: 'CBSE',
+        branches: 1,
+        branchMode: 'centralized', // 'centralized' | 'separate'
+        students: 350,
+        consentMode: 'Paper + Parent App',
+        udise: '',
+        admissionsDate: '',
+        languages: ['English']
+      },
+      // Stream 2: College / University
+      college: {
+        type: 'Degree / Engg / MBA / Law',
+        branches: 1,
+        students: 1500,
+        aishe: '',
+        under18: 'Yes — Dual-Track Parental + Adult Consent'
+      },
+      // Stream 3: Healthcare
+      healthcare: {
+        category: 'T2', // T1, T2, T3, T4
+        branches: 2,
+        beds: 0,
+        regId: ''
+      },
+      // Stream 4: Hospitality
+      hospitality: {
+        model: 'hotel', // 'hotel' | 'fnb' | 'both'
+        branches: 1,
+        keys: 60,
+        outlets: 3,
+        idHandling: 'Physical Photocopy / Register',
+        formC: 'Yes'
+      },
+      // Stream 5: Recruitment
+      recruitment: {
+        recruiterTier: 2, // 1..4
+        dbTier: 2,        // 1..4
+        branches: 1,
+        models: ['Permanent Placement']
+      },
+
+      // Step 3: Workflows, Vendors & Others
+      selectedWorkflows: {
+        school: ['Parent / Daily Update App', 'Billing / Fee Payment Software', 'Campus CCTV Monitoring', 'WhatsApp Parent Broadcasts'],
+        college: ['Placement Cell CV Sharing', 'Campus ERP & LMS', 'ABC / APAAR ID'],
+        healthcare: ['WhatsApp Lab Reports', 'EMR / HMS Software'],
+        hospitality: ['PMS & Channel Manager / OTAs', 'POS & Billing', 'CCTV Monitoring'],
+        recruitment: ['ATS Software', 'Job Portals (Naukri / LinkedIn)', 'Local Excel / WhatsApp Resume Sharing']
+      },
+      vendorCount: 4,
+      quickKitAddDpas: false,
+      existingDocs: ['Starting fresh / None yet'],
+      addonBriefing: false,
+      addonDpia: false,
+      customNotes: '',
+
+      // Step 4: Contact Details
+      contact: {
+        orgName: '',
+        contactName: '',
+        designation: '',
+        email: '',
+        phone: '',
+        cityState: '',
+        website: '',
+        connectChannel: 'WhatsApp',
+        timeSlot: 'Morning (10 AM – 1 PM)'
+      }
+    };
+
+    // ==================== HELPER: SCHOOL SLAB MATH ====================
+    function getSchoolSlab(n) {
+      if (n <= 167) return 25000;
+      if (n <= 500) return n * 149;
+      if (n <= 1500) return (500 * 149) + ((n - 500) * 109);
+      return (500 * 149) + (1000 * 109) + ((n - 1500) * 69);
+    }
+
+    // ==================== PRICING ENGINE ====================
+    function calculateEstimate() {
+      const s = state.stream;
+      let baseSetup = 0;
+      let listAnchor = 0;
+      let bundleSavings = 0;
+      let listAnchorLabel = '';
+      let baseLabel = '';
+      let includedDpas = 0;
+      let extraDpaRate = 4000;
+      let vdpoMonthly = 0;
+      let quickKitFee = 12500;
+      let auditFee = 20000;
+      let briefingFee = 10000;
+      let dpiaFee = 20000;
+      let bilingualFee = 0;
+      let bilingualCapped = false;
+
+      if (s === 'school') {
+        const n = Math.max(1, parseInt(state.school.students, 10) || 0);
+        const branches = Math.max(1, parseInt(state.school.branches, 10) || 1);
+        const mode = state.school.branchMode === 'separate' ? 'separate' : 'centralized';
+
+        const studentSlab = getSchoolSlab(n);
+
+        if (branches === 1) {
+          baseSetup = studentSlab;
+          listAnchor = studentSlab;
+          baseLabel = `Preschool & K–12 Setup (${n.toLocaleString('en-IN')} students)`;
+        } else if (mode === 'centralized') {
+          const perCentreFloor = branches * 25000;
+          const centralizedFloor = 25000 + ((branches - 1) * 17000);
+          listAnchor = Math.max(studentSlab, perCentreFloor);
+          baseSetup = Math.max(studentSlab, centralizedFloor);
+          bundleSavings = Math.max(0, listAnchor - baseSetup);
+          if (bundleSavings > 0) {
+            listAnchorLabel = `Standard ${branches}-Centre Setup (₹25,000 × ${branches})`;
+            baseLabel = `Centralized ${branches}-Centre Bundle (${n.toLocaleString('en-IN')} students)`;
+          } else {
+            baseLabel = `Preschool & K–12 Setup (${n.toLocaleString('en-IN')} students, ${branches} branches)`;
+          }
+        } else {
+          const perCentreFloor = branches * 25000;
+          if (studentSlab <= perCentreFloor) {
+            baseSetup = perCentreFloor;
+            baseLabel = `Separate-Entity Setup (${branches} centres × ₹25,000)`;
+          } else {
+            baseSetup = studentSlab + ((branches - 1) * 15000);
+            baseLabel = `Multi-Entity Setup (${n.toLocaleString('en-IN')} students + ${branches - 1} extra entity)`;
+          }
+          listAnchor = baseSetup;
+        }
+
+        // Up to 500 students include 5 core vendor DPAs (matches preschool/school base commitment)
+        includedDpas = n <= 500 ? 5 : (n <= 1500 ? 8 : 12);
+        extraDpaRate = 4000;
+        vdpoMonthly = n <= 250 ? 6000 : (n <= 750 ? 12000 : (n <= 1500 ? 18000 : (n <= 3000 ? 25000 : 38000)));
+        quickKitFee = 12500;
+        auditFee = 20000;
+        briefingFee = 10000;
+        dpiaFee = 20000;
+
+        const hasRegional = state.school.languages.some(l => l !== 'English');
+        if (hasRegional && n <= 250 && state.startingPoint === 'full') {
+          // Smooth cap at 251-student threshold (₹37,399) so 250 students never exceeds 251
+          const capDelta = Math.max(0, (251 * 149) - studentSlab);
+          bilingualFee = Math.min(5000, capDelta);
+          bilingualCapped = bilingualFee < 5000;
+        }
+      } else if (s === 'college') {
+        const n = Math.max(1, parseInt(state.college.students, 10) || 0);
+        if (n <= 454) {
+          baseSetup = 45000;
+        } else if (n <= 1000) {
+          baseSetup = n * 99;
+        } else if (n <= 3000) {
+          baseSetup = (1000 * 99) + ((n - 1000) * 69);
+        } else {
+          baseSetup = (1000 * 99) + (2000 * 69) + ((n - 3000) * 49);
+        }
+        listAnchor = baseSetup;
+        baseLabel = `College / University Setup (${n.toLocaleString('en-IN')} students)`;
+
+        includedDpas = n <= 454 ? 3 : (n <= 1000 ? 5 : (n <= 3000 ? 8 : 12));
+        extraDpaRate = 4500;
+        vdpoMonthly = n <= 1000 ? 15000 : (n <= 3000 ? 25000 : 40000);
+        quickKitFee = 15000;
+        auditFee = 25000;
+        briefingFee = 12000;
+        dpiaFee = 20000;
+      } else if (s === 'healthcare') {
+        const cat = state.healthcare.category;
+        const branches = Math.max(1, parseInt(state.healthcare.branches, 10) || 1);
+        const beds = Math.max(0, parseInt(state.healthcare.beds, 10) || 0);
+
+        if (cat === 'T1') {
+          baseSetup = 30000; includedDpas = 3; vdpoMonthly = 7500;
+          baseLabel = 'Healthcare T1: Clinic / Single Lab';
+        } else if (cat === 'T2') {
+          baseSetup = 65000; includedDpas = 6; vdpoMonthly = 15000;
+          baseLabel = 'Healthcare T2: Polyclinic / 2–3 Labs';
+        } else if (cat === 'T3') {
+          baseSetup = 135000; includedDpas = 10; vdpoMonthly = 25000;
+          baseLabel = 'Healthcare T3: Mid-Size Hospital (25–100 Beds)';
+        } else {
+          const extraBedsFee = beds > 150 ? (beds - 150) * 900 : 0;
+          const extraBranchFee = branches > 1 ? (branches - 1) * 85000 : 0;
+          baseSetup = 250000 + extraBedsFee + extraBranchFee;
+          includedDpas = 12; vdpoMonthly = 40000;
+          baseLabel = `Healthcare T4: 100+ Beds / Chain (${beds} beds, ${branches} branch${branches > 1 ? 'es' : ''})`;
+        }
+        listAnchor = baseSetup;
+        extraDpaRate = 5000;
+        quickKitFee = 15000;
+        auditFee = 25000;
+        briefingFee = 12000;
+        dpiaFee = 20000;
+      } else if (s === 'hospitality') {
+        const model = state.hospitality.model;
+        const keys = Math.max(1, parseInt(state.hospitality.keys, 10) || 1);
+        const outlets = Math.max(1, parseInt(state.hospitality.outlets, 10) || 1);
+
+        let hotelFee = 0;
+        if (keys <= 27) hotelFee = 25000;
+        else if (keys <= 75) hotelFee = keys * 899;
+        else if (keys <= 150) hotelFee = (75 * 899) + ((keys - 75) * 649);
+        else hotelFee = (75 * 899) + (75 * 649) + ((keys - 150) * 449);
+
+        if (model === 'hotel') {
+          baseSetup = hotelFee;
+          baseLabel = `Hotel / Resort Setup (${keys} keys)`;
+          includedDpas = keys <= 27 ? 2 : (keys <= 75 ? 5 : (keys <= 150 ? 10 : 12));
+          vdpoMonthly = keys <= 27 ? 6000 : (keys <= 75 ? 12000 : (keys <= 150 ? 20000 : 32000));
+        } else if (model === 'fnb') {
+          baseSetup = 25000 + Math.max(0, outlets - 1) * 8500;
+          baseLabel = `F&B / Restaurant Chain (${outlets} outlet${outlets > 1 ? 's' : ''})`;
+          includedDpas = outlets <= 1 ? 2 : (outlets <= 4 ? 5 : (outlets <= 9 ? 10 : 12));
+          vdpoMonthly = outlets <= 1 ? 6000 : (outlets <= 4 ? 12000 : (outlets <= 9 ? 20000 : 32000));
+        } else {
+          baseSetup = hotelFee + (outlets * 8500);
+          baseLabel = `Hotel + F&B Outlets (${keys} keys + ${outlets} outlets)`;
+          const dpaKeys = keys <= 27 ? 2 : (keys <= 75 ? 5 : (keys <= 150 ? 10 : 12));
+          const dpaOut = outlets <= 1 ? 2 : (outlets <= 4 ? 5 : (outlets <= 9 ? 10 : 12));
+          includedDpas = Math.max(dpaKeys, dpaOut);
+          const vKeys = keys <= 27 ? 6000 : (keys <= 75 ? 12000 : (keys <= 150 ? 20000 : 32000));
+          const vOut = outlets <= 1 ? 6000 : (outlets <= 4 ? 12000 : (outlets <= 9 ? 20000 : 32000));
+          vdpoMonthly = Math.max(vKeys, vOut);
+        }
+        listAnchor = baseSetup;
+        extraDpaRate = 4000;
+        quickKitFee = 12500;
+        auditFee = 20000;
+        briefingFee = 10000;
+        dpiaFee = 20000;
+      } else if (s === 'recruitment') {
+        const tier = Math.max(parseInt(state.recruitment.recruiterTier, 10) || 1, parseInt(state.recruitment.dbTier, 10) || 1);
+        const map = {
+          1: { fee: 30000, dpas: 3, vdpo: 7500, label: 'Recruitment T1: Boutique Agency' },
+          2: { fee: 70000, dpas: 5, vdpo: 15000, label: 'Recruitment T2: Mid-Size Staffing' },
+          3: { fee: 145000, dpas: 10, vdpo: 28000, label: 'Recruitment T3: Large IT / Contract' },
+          4: { fee: 260000, dpas: 15, vdpo: 42000, label: 'Recruitment T4: Enterprise RPO' }
+        };
+        const chosen = map[tier];
+        baseSetup = chosen.fee;
+        listAnchor = chosen.fee;
+        includedDpas = chosen.dpas;
+        vdpoMonthly = chosen.vdpo;
+        baseLabel = chosen.label;
+        extraDpaRate = 5000;
+        quickKitFee = 15000;
+        auditFee = 25000;
+        briefingFee = 12000;
+        dpiaFee = 20000;
+      }
+
+      // Build itemized line items
+      const items = [];
+      let oneTimeTotal = 0;
+
+      if (state.startingPoint === 'full') {
+        if (bundleSavings > 0) {
+          items.push({ label: listAnchorLabel, amount: listAnchor, muted: false });
+          items.push({ label: 'Centralized Multi-Branch Discount (shared forms & apps)', amount: -bundleSavings, isDiscount: true });
+          oneTimeTotal += baseSetup;
+        } else {
+          items.push({ label: baseLabel, amount: baseSetup });
+          oneTimeTotal += baseSetup;
+        }
+
+        const extraVendors = Math.max(0, (parseInt(state.vendorCount, 10) || 0) - includedDpas);
+        if (extraVendors > 0) {
+          const extraFee = extraVendors * extraDpaRate;
+          items.push({ label: `Additional Vendor DPAs (${extraVendors} × ${formatINR(extraDpaRate)})`, amount: extraFee });
+          oneTimeTotal += extraFee;
+        }
+        if (bilingualFee > 0) {
+          items.push({
+            label: bilingualCapped
+              ? 'Bilingual Pack (Marathi/Hindi, capped at 251-student rate)'
+              : 'Bilingual Notice Pack (Marathi / Hindi)',
+            amount: bilingualFee
+          });
+          oneTimeTotal += bilingualFee;
+        }
+      } else if (state.startingPoint === 'quickkit') {
+        items.push({ label: `${STREAMS[s].name} Fast-Track Quick-Kit (48 hrs)`, amount: quickKitFee });
+        oneTimeTotal += quickKitFee;
+        const vCount = parseInt(state.vendorCount, 10) || 0;
+        if (state.quickKitAddDpas && vCount > 0) {
+          const addFee = vCount * extraDpaRate;
+          items.push({ label: `Optional Vendor DPAs (${vCount} × ${formatINR(extraDpaRate)})`, amount: addFee });
+          oneTimeTotal += addFee;
+        }
+      } else if (state.startingPoint === 'audit') {
+        items.push({ label: `${STREAMS[s].name} Diagnostic Audit (100% credited on upgrade)`, amount: auditFee });
+        oneTimeTotal += auditFee;
+      }
+
+      if (state.addonBriefing) {
+        items.push({ label: 'Dedicated 60-Min Live Staff Workshop & Q&A', amount: briefingFee });
+        oneTimeTotal += briefingFee;
+      }
+      if (state.addonDpia) {
+        items.push({ label: 'Standalone DPIA (High-Risk Processing)', amount: dpiaFee });
+        oneTimeTotal += dpiaFee;
+      }
+
+      const showVdpo = state.addVdpo || state.startingPoint === 'vdpo_only';
+      const vdpoAnnualDiscounted = Math.round(vdpoMonthly * 12 * 0.9);
+
+      return {
+        items,
+        oneTimeTotal,
+        bundleSavings: state.startingPoint === 'full' ? bundleSavings : 0,
+        includedDpas: state.startingPoint === 'full' ? includedDpas : 0,
+        fullIncludedDpas: includedDpas,
+        extraDpaRate,
+        briefingFee,
+        dpiaFee,
+        showVdpo,
+        vdpoMonthly,
+        vdpoAnnualDiscounted
+      };
+    }
+
+    // Build dynamic plain-English "What's Included" list for current stream + pack
+    function getIncludedBullets() {
+      const s = state.stream;
+      const sp = state.startingPoint;
+      const est = calculateEstimate();
+
+      if (sp === 'full') {
+        return STREAMS[s].includedFull.map(([title, desc], idx) => {
+          if (idx === 1) {
+            return {
+              title,
+              desc: `${desc} (Includes up to ${est.fullIncludedDpas} vendor DPAs; extra vendors ${formatINR(est.extraDpaRate)} each.)`
+            };
+          }
+          return { title, desc };
+        });
+      }
+      if (sp === 'quickkit') {
+        return [
+          { title: 'Core Privacy Notice', desc: 'Clean Rule 3 privacy notice tailored for your website, reception desk & intake forms.' },
+          { title: 'Consent & Withdrawal Clauses', desc: 'Practical opt-in & withdrawal annexures for mandatory vs optional uses (e.g., marketing, photos, WhatsApp).' },
+          { title: 'Grievance Contact Template', desc: 'Clear contact card & simple escalation flow for responding to individual data requests.' },
+          { title: '48-Hour Delivery', desc: 'Fast editable starter pack. Note: full RoPA, Breach SOP & Vendor DPAs are separate (add DPAs in Step 3 or upgrade to Full Pack).' }
+        ];
+      }
+      if (sp === 'audit') {
+        return [
+          { title: 'Website & Form Check', desc: 'Review of public privacy disclosures, cookie/form notices & current intake forms.' },
+          { title: 'Top-3 Vendor Gap Review', desc: 'High-level check of permissions, storage locations & missing DPDP clauses across 3 key vendors.' },
+          { title: 'Prioritised Fix Roadmap', desc: 'Clear 3-working-day report ranking immediate gaps before 13 May 2027.' },
+          { title: '100% Upgrade Credit', desc: 'Full audit fee is credited if you upgrade to the Full Implementation Pack within 14 days.' }
+        ];
+      }
+      return [
+        { title: 'Designated External Contact', desc: 'Ongoing operational Virtual DPO point of contact for routine compliance questions.' },
+        { title: 'Rights & Grievance Tracking', desc: 'SLA tracking & drafting support for access, correction, erasure & consent-withdrawal requests.' },
+        { title: 'New Vendor Vetting', desc: 'Ongoing DPDP checklist review whenever you onboard new apps, software, or service vendors.' },
+        { title: 'Periodic Check-Ins', desc: 'Quarterly operational review & notice updates as rules or workflows change.' }
+      ];
+    }
+
+    // ==================== PROGRESS CALCULATION ====================
+    function updateProgress() {
+      let score = 15; // Base for Step 1 selection
+      if (state.currentStep >= 2) score += 20;
+      if (state.currentStep >= 3) score += 20;
+      if (state.currentStep === 4) score += 15;
+
+      // Dynamic bonus from filled contact fields (up to +30%)
+      const reqFields = ['orgName', 'contactName', 'designation', 'email', 'phone', 'cityState'];
+      let filled = 0;
+      reqFields.forEach(k => {
+        if ((state.contact[k] || '').trim().length > 0) filled++;
+      });
+      score += Math.round((filled / reqFields.length) * 30);
+      score = Math.min(100, Math.max(15, score));
+
+      document.getElementById('progressFill').style.width = `${score}%`;
+      document.getElementById('progressPercentText').textContent = `${score}%`;
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderIncludedPreviews() {
+      const bullets = getIncludedBullets();
+      const spObj = STARTING_POINTS.find(p => p.id === state.startingPoint);
+      const streamName = STREAMS[state.stream].name;
+
+      document.getElementById('step1IncludedTitle').textContent = `What's included in ${streamName} — ${spObj.title}?`;
+      document.getElementById('step1IncludedBody').innerHTML = bullets.map(b => `
+        <div class="flex items-start gap-2">
+          <svg class="w-3.5 h-3.5 text-brand-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+          <div><strong class="text-navy-900">${escapeHtml(b.title)}:</strong> ${escapeHtml(b.desc)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('estIncludedPackBadge').textContent = spObj.badge;
+      document.getElementById('step4IncludedList').innerHTML = bullets.map(b => `
+        <li class="flex items-start gap-2">
+          <svg class="w-4 h-4 text-brand-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <div><strong class="text-navy-900">${escapeHtml(b.title)}:</strong> ${escapeHtml(b.desc)}</div>
+        </li>
+      `).join('');
+    }
+
+    function renderStep1() {
+      const streamContainer = document.getElementById('streamCards');
+      streamContainer.innerHTML = Object.values(STREAMS).map(st => {
+        const isActive = state.stream === st.id;
+        return `
+          <button type="button" onclick="selectStream('${st.id}')"
+            class="select-card ${isActive ? 'active' : 'bg-white border-slate-200 hover:border-slate-300'} text-left p-4 rounded-2xl border flex items-start gap-3">
+            <div class="mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${isActive ? 'border-brand-700 bg-brand-700' : 'border-slate-300'}">
+              ${isActive ? '<div class="w-2 h-2 rounded-full bg-white"></div>' : ''}
+            </div>
+            <div>
+              <div class="text-sm font-bold text-navy-900">${st.name}</div>
+              <div class="text-xs text-slate-500 mt-0.5 leading-relaxed">${st.sub}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const spContainer = document.getElementById('startingPointCards');
+      spContainer.innerHTML = STARTING_POINTS.map(sp => {
+        const isActive = state.startingPoint === sp.id;
+        return `
+          <button type="button" onclick="selectStartingPoint('${sp.id}')"
+            class="select-card ${isActive ? 'active' : 'bg-slate-50/60 border-slate-200 hover:border-slate-300'} text-left p-3.5 rounded-xl border">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-navy-900">${sp.title}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold shrink-0 ${isActive ? 'bg-brand-700 text-white' : 'bg-slate-200/80 text-slate-600'}">${sp.badge}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1 leading-snug">${sp.desc}</p>
+          </button>
+        `;
+      }).join('');
+
+      // Sync vDPO toggle UI
+      const showVdpo = state.addVdpo || state.startingPoint === 'vdpo_only';
+      const toggleBtn = document.getElementById('vdpoToggleBtn');
+      const knob = document.getElementById('vdpoToggleKnob');
+      toggleBtn.setAttribute('aria-checked', showVdpo ? 'true' : 'false');
+      toggleBtn.classList.toggle('bg-brand-600', showVdpo);
+      toggleBtn.classList.toggle('bg-slate-300', !showVdpo);
+      knob.classList.toggle('translate-x-5', showVdpo);
+      knob.classList.toggle('translate-x-0', !showVdpo);
+
+      document.getElementById('vdpoBillingWrap').classList.toggle('hidden', !showVdpo);
+      document.getElementById('billMonthlyBtn').className = state.vdpoBilling === 'monthly'
+        ? 'px-3 py-1.5 rounded-md text-xs font-semibold transition-all bg-white text-navy-900 shadow-sm'
+        : 'px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-600';
+      document.getElementById('billAnnualBtn').className = state.vdpoBilling === 'annual'
+        ? 'px-3 py-1.5 rounded-md text-xs font-semibold transition-all bg-white text-navy-900 shadow-sm'
+        : 'px-3 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-600';
+
+      renderIncludedPreviews();
+    }
+
+    function renderStep2() {
+      const s = state.stream;
+      document.getElementById('step2StreamBadge').textContent = STREAMS[s].name;
+      const box = document.getElementById('step2DynamicContainer');
+
+      if (s === 'school') {
+        const d = state.school;
+        const branches = Math.max(1, parseInt(d.branches, 10) || 1);
+        const students = Math.max(1, parseInt(d.students, 10) || 0);
+        const presets = [150, 250, 350, 500, 1000, 1800, 3000];
+        const langs = ['English', 'Marathi', 'Hindi', 'Other Regional'];
+        const consentModes = ['Paper Admission Forms', 'Google Forms / Web', 'Parent App', 'Paper + Parent App'];
+        const regionalTag = students > 250 ? 'Free (251+ students)' : '+₹5,000 up to 250 students (capped at 251-student rate)';
+
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Category / Board</label>
+              <select onchange="updateStreamField('school','board',this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-brand-600 outline-none">
+                ${['Preschool / Daycare / Early Learning', 'CBSE', 'ICSE', 'IB / IGCSE', 'State Board'].map(b => `<option value="${b}" ${d.board === b ? 'selected' : ''}>${b}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Active Centres / Branches</label>
+              <input type="number" min="1" max="50" value="${branches}" oninput="updateSchoolBranches(this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-brand-600 outline-none" />
+            </div>
+          </div>
+
+          ${branches >= 2 ? `
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+              <div>
+                <div class="text-xs font-bold text-navy-900">Multi-Branch Setup Structure (${branches} Centres)</div>
+                <p class="text-[11px] text-slate-500">Centralized bundles automatically apply multi-branch savings when forms &amp; software are shared.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="updateStreamField('school','branchMode','centralized', true)"
+                  class="select-card ${d.branchMode === 'centralized' ? 'active' : 'bg-white border-slate-200'} p-3 rounded-xl border text-left">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-navy-900">Same Entity &amp; Shared Apps</span>
+                    <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Save More</span>
+                  </div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Centralized rollout: ₹25,000 first centre + ₹17,000/extra centre floor (vs ₹25,000 each).</div>
+                </button>
+                <button type="button" onclick="updateStreamField('school','branchMode','separate', true)"
+                  class="select-card ${d.branchMode === 'separate' ? 'active' : 'bg-white border-slate-200'} p-3 rounded-xl border text-left">
+                  <div class="text-xs font-bold text-navy-900">Separate Entities / Different Apps</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Independent notices &amp; vendor mappings per branch (₹25,000/centre floor).</div>
+                </button>
+              </div>
+            </div>
+          ` : ''}
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Total Unique Active Students (All Centres Combined)</label>
+            <input type="number" min="1" value="${d.students}" oninput="updateStreamField('school','students',this.value); refreshSchoolLangNote();"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-bold text-navy-900 focus:border-brand-600 outline-none" />
+            <p class="text-[11px] text-slate-500 mt-1">Count daycare or after-school kids separately only if they aren't already enrolled in preschool/school.</p>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              ${presets.map(p => `<button type="button" onclick="setPreset('school','students',${p})" class="chip-btn ${Number(d.students) === p ? 'active' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'} px-3 py-1 rounded-lg text-xs font-semibold border transition-colors">${p.toLocaleString('en-IN')}</button>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-2">How Do You Collect Consent Today?</label>
+            <div class="flex flex-wrap gap-2">
+              ${consentModes.map(m => `
+                <button type="button" onclick="updateStreamField('school','consentMode','${m}', true)"
+                  class="chip-btn ${d.consentMode === m ? 'active' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'} px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">${m}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">UDISE+ Code / Affiliation No. <span class="text-slate-400 font-normal">(Optional)</span></label>
+              <input type="text" value="${escapeHtml(d.udise)}" oninput="updateStreamField('school','udise',this.value)" placeholder="e.g., 2725090XXXX"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Next Admissions Cycle Launch <span class="text-slate-400 font-normal">(Optional)</span></label>
+              <input type="date" value="${escapeHtml(d.admissionsDate)}" oninput="updateStreamField('school','admissionsDate',this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-2">Required Notice Languages</label>
+            <div class="flex flex-wrap gap-2">
+              ${langs.map(l => {
+                const checked = d.languages.includes(l);
+                return `
+                  <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer ${checked ? 'border-brand-600 bg-brand-50 text-brand-800' : 'border-slate-200 bg-white text-slate-700'}">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSchoolLang('${l}', this.checked)" class="rounded text-brand-600 focus:ring-brand-600" />
+                    <span>${l}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+            <p id="schoolLangNote" class="text-[11px] text-slate-500 mt-1.5">Regional notice pack (Marathi / Hindi / Other): ${regionalTag}.</p>
+          </div>
+
+          <div class="rounded-xl bg-brand-50/60 border border-brand-100 p-3 text-[11px] text-slate-700 leading-relaxed">
+            <strong class="text-brand-800">Regulatory Note:</strong> Estimates cover operational readiness under the <strong>DPDP Act 2023 &amp; Rules 2025</strong> (core tranche compliance date: 13 May 2027). Separate state education circulars or legislation (such as the Maharashtra Balvatikas Bill, 2026, passed Dec 2026 and awaiting Gazette commencement) are distinct state rules—note any circular in Step 3 if you want disclosures aligned alongside DPDP.
+          </div>
+        `;
+      } else if (s === 'college') {
+        const d = state.college;
+        const presets = [350, 800, 1500, 3000, 5000];
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Institution Type</label>
+              <select onchange="updateStreamField('college','type',this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-brand-600 outline-none">
+                ${['Junior College', 'Degree / Engg / MBA / Law', 'Autonomous College', 'Private University / Multi-College Trust'].map(t => `<option value="${t}" ${d.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Number of Colleges / Campuses under Trust</label>
+              <input type="number" min="1" value="${d.branches}" oninput="updateStreamField('college','branches',this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-brand-600 outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Total Active Students on Roll (All Years)</label>
+            <input type="number" min="1" value="${d.students}" oninput="updateStreamField('college','students',this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-bold text-navy-900 focus:border-brand-600 outline-none" />
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              ${presets.map(p => `<button type="button" onclick="setPreset('college','students',${p})" class="chip-btn ${Number(d.students) === p ? 'active' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'} px-3 py-1 rounded-lg text-xs font-semibold border transition-colors">${p.toLocaleString('en-IN')}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">AISHE Code / AICTE Permanent ID <span class="text-slate-400 font-normal">(Optional)</span></label>
+              <input type="text" value="${escapeHtml(d.aishe)}" oninput="updateStreamField('college','aishe',this.value)" placeholder="e.g., C-41234 / 1-931XXXX"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Do you admit students under age 18?</label>
+              <select onchange="updateStreamField('college','under18',this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-brand-600 outline-none">
+                <option value="Yes — Dual-Track Parental + Adult Consent" ${d.under18.startsWith('Yes') ? 'selected' : ''}>Yes — Dual-Track Parental + Adult Consent</option>
+                <option value="No — 18+ Only" ${d.under18.startsWith('No') ? 'selected' : ''}>No — 18+ Only</option>
+              </select>
+            </div>
+          </div>
+        `;
+      } else if (s === 'healthcare') {
+        const d = state.healthcare;
+        box.innerHTML = `
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Facility Category</label>
+            <select onchange="updateHealthcareCategory(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white focus:border-brand-600 outline-none">
+              <option value="T1" ${d.category === 'T1' ? 'selected' : ''}>T1: Solo Clinic / Single Lab (₹30,000)</option>
+              <option value="T2" ${d.category === 'T2' ? 'selected' : ''}>T2: Polyclinic / 2–3 Labs (₹65,000)</option>
+              <option value="T3" ${d.category === 'T3' ? 'selected' : ''}>T3: Mid-Size Hospital — 25–100 Beds (₹1,35,000)</option>
+              <option value="T4" ${d.category === 'T4' ? 'selected' : ''}>T4: Multi-Specialty 100+ Beds / Hospital Chain (₹2,50,000+)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Number of Branches / Centers</label>
+              <input type="number" min="1" value="${d.branches}" oninput="updateStreamField('healthcare','branches',this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-brand-600 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Active Bed Capacity</label>
+              <input type="number" min="0" value="${d.beds}" oninput="updateStreamField('healthcare','beds',this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-brand-600 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">NABH / CEA Reg. ID <span class="text-slate-400 font-normal">(Opt.)</span></label>
+              <input type="text" value="${escapeHtml(d.regId)}" oninput="updateStreamField('healthcare','regId',this.value)" placeholder="Optional"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 outline-none" />
+            </div>
+          </div>
+          ${d.category === 'T4' ? '<p class="text-[11px] text-brand-700 bg-brand-50 p-2.5 rounded-lg border border-brand-100">T4 includes 1 flagship up to 150 beds (+₹900 per bed above 150 and +₹85,000 per extra branch above 1).</p>' : ''}
+        `;
+      } else if (s === 'hospitality') {
+        const d = state.hospitality;
+        const showKeys = d.model === 'hotel' || d.model === 'both';
+        const showOutlets = d.model === 'fnb' || d.model === 'both';
+        box.innerHTML = `
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-2">Hospitality Model</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              ${[
+                { id: 'hotel', label: 'Hotel / Resort', sub: 'Per-Key Slab' },
+                { id: 'fnb', label: 'Restaurant / F&B Chain', sub: 'Per-Outlet Formula' },
+                { id: 'both', label: 'Both (Hotel + F&B)', sub: 'Combined Setup' }
+              ].map(m => `
+                <button type="button" onclick="updateStreamField('hospitality','model','${m.id}', true)"
+                  class="select-card ${d.model === m.id ? 'active' : 'bg-slate-50 border-slate-200'} p-3 rounded-xl border text-left">
+                  <div class="text-xs font-bold text-navy-900">${m.label}</div>
+                  <div class="text-[11px] text-slate-500">${m.sub}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Number of Properties / Branches</label>
+              <input type="number" min="1" value="${d.branches}" oninput="updateStreamField('hospitality','branches',this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-brand-600 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Foreign Guests / Form C Filing?</label>
+              <select onchange="updateStreamField('hospitality','formC',this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-brand-600 outline-none">
+                <option value="Yes" ${d.formC === 'Yes' ? 'selected' : ''}>Yes — We host foreign guests</option>
+                <option value="No" ${d.formC === 'No' ? 'selected' : ''}>No — Domestic guests only</option>
+              </select>
+            </div>
+          </div>
+
+          ${showKeys ? `
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Total Room Keys (All Properties)</label>
+              <input type="number" min="1" value="${d.keys}" oninput="updateStreamField('hospitality','keys',this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-bold text-navy-900 focus:border-brand-600 outline-none" />
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                ${[25, 60, 120, 250].map(p => `<button type="button" onclick="setPreset('hospitality','keys',${p})" class="chip-btn ${Number(d.keys) === p ? 'active' : 'bg-slate-100 text-slate-700 border-slate-200'} px-3 py-1 rounded-lg text-xs font-semibold border">${p} Keys</button>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${showOutlets ? `
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Total Active F&amp;B Outlets</label>
+              <input type="number" min="1" value="${d.outlets}" oninput="updateStreamField('hospitality','outlets',this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base font-bold text-navy-900 focus:border-brand-600 outline-none" />
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                ${[1, 3, 5, 10].map(p => `<button type="button" onclick="setPreset('hospitality','outlets',${p})" class="chip-btn ${Number(d.outlets) === p ? 'active' : 'bg-slate-100 text-slate-700 border-slate-200'} px-3 py-1 rounded-lg text-xs font-semibold border">${p} Outlet${p > 1 ? 's' : ''}</button>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Guest Check-In ID Handling</label>
+            <select onchange="updateStreamField('hospitality','idHandling',this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-brand-600 outline-none">
+              ${['Physical Photocopy / Register', 'WhatsApp ID Collection', 'Digital PMS Scan'].map(v => `<option value="${v}" ${d.idHandling === v ? 'selected' : ''}>${v}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      } else if (s === 'recruitment') {
+        const d = state.recruitment;
+        const models = ['Permanent Placement', 'Contract / Third-Party Payroll', 'Executive Search', 'Cross-Border / International RPO'];
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Active Recruiter / Seat Count</label>
+              <select onchange="updateStreamField('recruitment','recruiterTier',this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-brand-600 outline-none">
+                <option value="1" ${Number(d.recruiterTier) === 1 ? 'selected' : ''}>1–10 Recruiters (T1)</option>
+                <option value="2" ${Number(d.recruiterTier) === 2 ? 'selected' : ''}>11–35 Recruiters (T2)</option>
+                <option value="3" ${Number(d.recruiterTier) === 3 ? 'selected' : ''}>36–100 Recruiters (T3)</option>
+                <option value="4" ${Number(d.recruiterTier) === 4 ? 'selected' : ''}>100+ Recruiters / RPO (T4)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Stored Candidate Resume Database</label>
+              <select onchange="updateStreamField('recruitment','dbTier',this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-brand-600 outline-none">
+                <option value="1" ${Number(d.dbTier) === 1 ? 'selected' : ''}>Up to 10,000 Resumes (T1)</option>
+                <option value="2" ${Number(d.dbTier) === 2 ? 'selected' : ''}>10,000 – 50,000 Resumes (T2)</option>
+                <option value="3" ${Number(d.dbTier) === 3 ? 'selected' : ''}>50,000 – 2.5 Lakh Resumes (T3)</option>
+                <option value="4" ${Number(d.dbTier) === 4 ? 'selected' : ''}>Above 2.5 Lakh Resumes (T4)</option>
+              </select>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 -mt-2">Pricing maps automatically to the higher of your recruiter seat tier or stored resume database tier.</p>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Number of Office Branches / Cities</label>
+            <input type="number" min="1" value="${d.branches}" oninput="updateStreamField('recruitment','branches',this.value)"
+              class="w-full sm:w-48 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-brand-600 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-2">Staffing Models</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${models.map(m => {
+                const checked = d.models.includes(m);
+                return `
+                  <label class="inline-flex items-center gap-2 p-2.5 rounded-xl border text-xs font-semibold cursor-pointer ${checked ? 'border-brand-600 bg-brand-50 text-brand-800' : 'border-slate-200 bg-white text-slate-700'}">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRecruitModel('${m}', this.checked)" class="rounded text-brand-600 focus:ring-brand-600" />
+                    <span>${m}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function refreshSchoolLangNote() {
+      const el = document.getElementById('schoolLangNote');
+      if (!el) return;
+      const students = Math.max(1, parseInt(state.school.students, 10) || 0);
+      const tag = students > 250
+        ? 'Free (251+ students)'
+        : '+₹5,000 up to 250 students (capped at 251-student rate)';
+      el.textContent = `Regional notice pack (Marathi / Hindi / Other): ${tag}.`;
+    }
+
+    function renderStep3() {
+      const s = state.stream;
+      document.getElementById('step3StreamBadge').textContent = STREAMS[s].name;
+      document.getElementById('vendorHintText').textContent = STREAMS[s].vendorHint;
+      const list = STREAMS[s].workflows;
+      const selected = state.selectedWorkflows[s] || [];
+
+      document.getElementById('workflowCheckboxes').innerHTML = list.map(w => {
+        const isChecked = selected.includes(w);
+        return `
+          <label class="flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors ${isChecked ? 'border-brand-600 bg-brand-50 text-brand-800' : 'border-slate-200 hover:border-slate-300 text-slate-700'}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleWorkflow('${w.replace(/'/g, "\\'")}', this.checked)"
+              class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-600" />
+            <span class="text-xs font-semibold">${w}</span>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('existingDocsChips').innerHTML = EXISTING_DOC_OPTIONS.map(opt => {
+        const isSelected = state.existingDocs.includes(opt);
+        return `
+          <button type="button" onclick="toggleExistingDoc('${opt.replace(/'/g, "\\'")}')"
+            class="chip-btn ${isSelected ? 'active' : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'} px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">
+            ${opt}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('vendorCountInput').value = state.vendorCount;
+      document.getElementById('quickKitAddDpasCheck').checked = state.quickKitAddDpas;
+      document.getElementById('addonBriefingCheck').checked = state.addonBriefing;
+      document.getElementById('addonDpiaCheck').checked = state.addonDpia;
+      document.getElementById('customNotesInput').value = state.customNotes;
+    }
+
+    function renderEstimateUI() {
+      const est = calculateEstimate();
+      const vCount = Math.max(0, parseInt(state.vendorCount, 10) || 0);
+
+      // Update Step 3 badges, Quick-Kit DPA callout & add-on prices
+      const badge = document.getElementById('includedDpaBadge');
+      const note = document.getElementById('extraDpaNote');
+      const qkBox = document.getElementById('quickKitDpaBox');
+
+      qkBox.classList.toggle('hidden', state.startingPoint !== 'quickkit');
+      document.getElementById('quickKitAddDpasLabel').textContent = `Add vendor DPA templates (+${formatINR(est.extraDpaRate)}/vendor)`;
+
+      if (state.startingPoint === 'full') {
+        badge.textContent = `Included in tier: ${est.includedDpas} DPAs`;
+        const extraVendors = Math.max(0, vCount - est.includedDpas);
+        note.innerHTML = extraVendors > 0
+          ? `<span class="text-brand-700 font-semibold">+${extraVendors} extra vendor DPA${extraVendors > 1 ? 's' : ''} (${formatINR(extraVendors * est.extraDpaRate)})</span>`
+          : 'Within your included tier allowance.';
+      } else if (state.startingPoint === 'quickkit') {
+        badge.textContent = 'Not bundled in Quick-Kit';
+        note.innerHTML = state.quickKitAddDpas && vCount > 0
+          ? `<span class="text-brand-700 font-semibold">+${vCount} vendor DPA${vCount > 1 ? 's' : ''} added (${formatINR(vCount * est.extraDpaRate)})</span>`
+          : 'Starter notices only — add DPAs below or upgrade to Full Pack.';
+      } else if (state.startingPoint === 'audit') {
+        badge.textContent = 'Top 3 reviewed in Audit';
+        note.textContent = 'Full DPA drafting is included when you upgrade to the Full Pack (100% credit within 14 days).';
+      } else {
+        badge.textContent = 'Vetting in vDPO Retainer';
+        note.textContent = 'Ongoing review of new vendors is covered under your monthly vDPO scope.';
+      }
+
+      document.getElementById('addonBriefingPrice').textContent = `+${formatINR(est.briefingFee)}`;
+      document.getElementById('addonDpiaPrice').textContent = `+${formatINR(est.dpiaFee)}`;
+
+      // Update Floating Bottom Bar (Steps 2 & 3)
+      const showFloat = state.currentStep === 2 || state.currentStep === 3;
+      document.getElementById('floatingBar').classList.toggle('hidden', !showFloat);
+      document.getElementById('floatOneTime').textContent = est.oneTimeTotal > 0 ? formatINR(est.oneTimeTotal) : 'vDPO Only';
+
+      const floatSavings = document.getElementById('floatSavings');
+      if (est.bundleSavings > 0) {
+        floatSavings.classList.remove('hidden');
+        floatSavings.textContent = `(Saved ${formatINR(est.bundleSavings)})`;
+      } else {
+        floatSavings.classList.add('hidden');
+      }
+
+      const floatVdpo = document.getElementById('floatVdpo');
+      if (est.showVdpo) {
+        floatVdpo.classList.remove('hidden');
+        floatVdpo.textContent = state.vdpoBilling === 'annual'
+          ? `+ ${formatINR(est.vdpoAnnualDiscounted)}/yr vDPO (-10%)`
+          : `+ ${formatINR(est.vdpoMonthly)}/mo vDPO`;
+      } else {
+        floatVdpo.classList.add('hidden');
+      }
+
+      // Update Step 4 Summary Panel
+      const spTitle = STARTING_POINTS.find(p => p.id === state.startingPoint)?.title || '';
+      document.getElementById('estStreamLabel').textContent = `${STREAMS[state.stream].name} • ${spTitle}`;
+
+      document.getElementById('estimateBreakdown').innerHTML = est.items.length > 0
+        ? est.items.map(it => `
+            <div class="flex justify-between gap-3 ${it.isDiscount ? 'text-emerald-300 font-semibold' : 'text-slate-200'}">
+              <span>${it.label}</span>
+              <span class="font-semibold shrink-0">${it.isDiscount ? '−' + formatINR(Math.abs(it.amount)) : formatINR(it.amount)}</span>
+            </div>
+          `).join('')
+        : '<div class="text-slate-400 italic">No one-time setup selected (Ongoing vDPO Retainer Only).</div>';
+
+      document.getElementById('estOneTimeTotal').textContent = est.oneTimeTotal > 0 ? formatINR(est.oneTimeTotal) : '₹0 (Retainer)';
+
+      const savingsWrap = document.getElementById('estSavingsPillWrap');
+      if (est.bundleSavings > 0) {
+        savingsWrap.classList.remove('hidden');
+        document.getElementById('estSavingsPill').textContent = `Saving ${formatINR(est.bundleSavings)} with Centralized Multi-Branch Bundle`;
+      } else {
+        savingsWrap.classList.add('hidden');
+      }
+
+      const vdpoRow = document.getElementById('estVdpoRow');
+      if (est.showVdpo) {
+        vdpoRow.classList.remove('hidden');
+        if (state.vdpoBilling === 'annual') {
+          document.getElementById('estVdpoLabel').textContent = 'Annual Prepaid vDPO (10% Off)';
+          document.getElementById('estVdpoValue').textContent = `${formatINR(est.vdpoAnnualDiscounted)} / yr`;
+        } else {
+          document.getElementById('estVdpoLabel').textContent = 'Ongoing Monthly vDPO';
+          document.getElementById('estVdpoValue').textContent = `${formatINR(est.vdpoMonthly)} / mo`;
+        }
+      } else {
+        vdpoRow.classList.add('hidden');
+      }
+
+      document.getElementById('estPaymentTerms').textContent = est.oneTimeTotal === 0
+        ? 'Monthly or annual prepaid retainer billed prior to start of service.'
+        : (est.oneTimeTotal <= 25000
+          ? '100% advance on work order confirmation (invoices up to ₹25,000).'
+          : '50% advance on work order confirmation, 50% prior to final editable document handover.');
+
+      renderIncludedPreviews();
+    }
+
+    function updateStepPills() {
+      document.querySelectorAll('.step-pill').forEach(btn => {
+        const step = Number(btn.dataset.step);
+        const numEl = btn.querySelector('.pill-num');
+        if (step === state.currentStep) {
+          btn.className = 'step-pill shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white shadow-sm transition-colors';
+          numEl.className = 'pill-num w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold bg-white text-brand-700';
+        } else if (step < state.currentStep) {
+          btn.className = 'step-pill shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-teal-300 hover:bg-slate-700 transition-colors';
+          numEl.className = 'pill-num w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold bg-teal-400/20 text-teal-300';
+        } else {
+          btn.className = 'step-pill shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800/50 text-slate-400 hover:text-slate-200 transition-colors';
+          numEl.className = 'pill-num w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold bg-slate-700 text-slate-300';
+        }
+      });
+    }
+
+    // ==================== EVENT HANDLERS ====================
+    function goToStep(step) {
+      state.currentStep = step;
+      document.querySelectorAll('.step-section').forEach((sec, idx) => {
+        sec.classList.toggle('hidden', idx + 1 !== step);
+      });
+      if (step === 2) renderStep2();
+      if (step === 3) renderStep3();
+      updateStepPills();
+      renderEstimateUI();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectStream(id) {
+      state.stream = id;
+      renderStep1();
+      renderEstimateUI();
+      updateProgress();
+    }
+
+    function selectStartingPoint(id) {
+      state.startingPoint = id;
+      if (id === 'vdpo_only') state.addVdpo = true;
+      renderStep1();
+      renderEstimateUI();
+      updateProgress();
+    }
+
+    function toggleVdpo() {
+      if (state.startingPoint === 'vdpo_only') {
+        state.startingPoint = 'full';
+        state.addVdpo = false;
+      } else {
+        state.addVdpo = !state.addVdpo;
+      }
+      renderStep1();
+      renderEstimateUI();
+    }
+
+    function setVdpoBilling(mode) {
+      state.vdpoBilling = mode;
+      renderStep1();
+      renderEstimateUI();
+    }
+
+    function updateStreamField(streamKey, field, val, rerenderStep2 = false) {
+      state[streamKey][field] = val;
+      if (rerenderStep2) renderStep2();
+      renderEstimateUI();
+    }
+
+    function updateSchoolBranches(val) {
+      const prev = Math.max(1, parseInt(state.school.branches, 10) || 1);
+      const next = Math.max(1, Math.min(50, parseInt(val, 10) || 1));
+      state.school.branches = next;
+      // Re-render only when crossing the 1 <-> 2 threshold so input focus stays intact
+      if ((prev === 1 && next >= 2) || (prev >= 2 && next === 1)) {
+        renderStep2();
+      }
+      renderEstimateUI();
+    }
+
+    function updateHealthcareCategory(cat) {
+      state.healthcare.category = cat;
+      if (cat === 'T1' || cat === 'T2') state.healthcare.beds = 0;
+      else if (cat === 'T3' && state.healthcare.beds < 25) state.healthcare.beds = 50;
+      else if (cat === 'T4' && state.healthcare.beds < 100) state.healthcare.beds = 150;
+      renderStep2();
+      renderEstimateUI();
+    }
+
+    function setPreset(streamKey, field, val) {
+      state[streamKey][field] = val;
+      renderStep2();
+      renderEstimateUI();
+    }
+
+    function toggleSchoolLang(lang, checked) {
+      const arr = state.school.languages;
+      if (checked && !arr.includes(lang)) arr.push(lang);
+      if (!checked) state.school.languages = arr.filter(x => x !== lang);
+      renderStep2();
+      renderEstimateUI();
+    }
+
+    function toggleRecruitModel(model, checked) {
+      const arr = state.recruitment.models;
+      if (checked && !arr.includes(model)) arr.push(model);
+      if (!checked) state.recruitment.models = arr.filter(x => x !== model);
+      renderStep2();
+    }
+
+    function toggleWorkflow(w, checked) {
+      const s = state.stream;
+      const arr = state.selectedWorkflows[s] || [];
+      if (checked && !arr.includes(w)) arr.push(w);
+      if (!checked) state.selectedWorkflows[s] = arr.filter(x => x !== w);
+      renderStep3();
+    }
+
+    function toggleExistingDoc(opt) {
+      const noneOpt = 'Starting fresh / None yet';
+      if (opt === noneOpt) {
+        state.existingDocs = [noneOpt];
+      } else {
+        let arr = state.existingDocs.filter(x => x !== noneOpt);
+        if (arr.includes(opt)) arr = arr.filter(x => x !== opt);
+        else arr.push(opt);
+        state.existingDocs = arr.length > 0 ? arr : [noneOpt];
+      }
+      renderStep3();
+    }
+
+    function updateVendorCount(val) {
+      state.vendorCount = Math.max(0, parseInt(val, 10) || 0);
+      renderEstimateUI();
+    }
+
+    function toggleQuickKitDpas(checked) {
+      state.quickKitAddDpas = checked;
+      renderEstimateUI();
+    }
+
+    function toggleAddon(key, checked) {
+      if (key === 'briefing') state.addonBriefing = checked;
+      if (key === 'dpia') state.addonDpia = checked;
+      renderEstimateUI();
+    }
+
+    function updateField(key, val) {
+      state[key] = val;
+    }
+
+    function updateContact(key, val) {
+      state.contact[key] = val;
+      const inputEl = document.getElementById(key);
+      if (inputEl) {
+        inputEl.classList.remove('border-red-500');
+        const err = inputEl.parentElement.querySelector('.err-msg');
+        if (err) err.classList.add('hidden');
+      }
+      updateProgress();
+    }
+
+    // Optional neutral URL query parameter pre-fill (zero client names stored)
+    // Example: ?stream=school&board=preschool&branches=2&students=150&mode=centralized&pack=full&vendors=4
+    function applyUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const streamParam = params.get('stream');
+      if (streamParam && STREAMS[streamParam]) state.stream = streamParam;
+
+      const packParam = params.get('pack');
+      if (packParam && STARTING_POINTS.some(p => p.id === packParam)) {
+        state.startingPoint = packParam;
+        if (packParam === 'vdpo_only') state.addVdpo = true;
+      }
+
+      const boardParam = (params.get('board') || '').toLowerCase();
+      if (boardParam === 'preschool' || boardParam === 'daycare') {
+        state.school.board = 'Preschool / Daycare / Early Learning';
+      }
+
+      const branchesParam = parseInt(params.get('branches'), 10);
+      if (!isNaN(branchesParam) && branchesParam >= 1 && branchesParam <= 50) {
+        state[state.stream].branches = branchesParam;
+      }
+
+      const studentsParam = parseInt(params.get('students'), 10);
+      if (!isNaN(studentsParam) && studentsParam >= 1 && (state.stream === 'school' || state.stream === 'college')) {
+        state[state.stream].students = studentsParam;
+      }
+
+      const modeParam = params.get('mode');
+      if (modeParam === 'centralized' || modeParam === 'separate') {
+        state.school.branchMode = modeParam;
+      }
+
+      const vendorsParam = parseInt(params.get('vendors'), 10);
+      if (!isNaN(vendorsParam) && vendorsParam >= 0 && vendorsParam <= 100) {
+        state.vendorCount = vendorsParam;
+      }
+    }
+
+    // ==================== VALIDATION & EXPORT ====================
+    function validateContact() {
+      let valid = true;
+      const checks = [
+        { id: 'orgName', ok: v => v.trim().length > 1 },
+        { id: 'contactName', ok: v => v.trim().length > 1 },
+        { id: 'designation', ok: v => v.trim().length > 1 },
+        { id: 'email', ok: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+        { id: 'phone', ok: v => v.replace(/\D/g, '').length >= 10 },
+        { id: 'cityState', ok: v => v.trim().length > 1 }
+      ];
+
+      checks.forEach(c => {
+        const el = document.getElementById(c.id);
+        const err = el.parentElement.querySelector('.err-msg');
+        if (!c.ok(el.value || '')) {
+          valid = false;
+          el.classList.add('border-red-500');
+          if (err) err.classList.remove('hidden');
+        } else {
+          el.classList.remove('border-red-500');
+          if (err) err.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('validationBanner').classList.toggle('hidden', valid);
+      return valid;
+    }
+
+    function buildSummaryText() {
+      const est = calculateEstimate();
+      const s = state.stream;
+      const c = state.contact;
+      const spTitle = STARTING_POINTS.find(p => p.id === state.startingPoint)?.title || '';
+
+      let scaleLines = [];
+      if (s === 'school') {
+        const b = Math.max(1, parseInt(state.school.branches, 10) || 1);
+        const modeTxt = b >= 2 ? ` (${state.school.branchMode === 'centralized' ? 'Centralized Bundle' : 'Separate Entities'})` : '';
+        scaleLines.push(`Category: ${state.school.board} | Centres: ${b}${modeTxt}`);
+        scaleLines.push(`Unique Active Students: ${state.school.students}`);
+        scaleLines.push(`Current Consent Mode: ${state.school.consentMode}`);
+        if (state.school.udise) scaleLines.push(`UDISE+/Affiliation: ${state.school.udise}`);
+        if (state.school.admissionsDate) scaleLines.push(`Admissions Launch: ${state.school.admissionsDate}`);
+        scaleLines.push(`Languages: ${state.school.languages.join(', ') || 'English'}`);
+      } else if (s === 'college') {
+        scaleLines.push(`Type: ${state.college.type} | Campuses: ${state.college.branches}`);
+        scaleLines.push(`Active Students: ${state.college.students}`);
+        if (state.college.aishe) scaleLines.push(`AISHE/AICTE ID: ${state.college.aishe}`);
+        scaleLines.push(`Under-18 Students: ${state.college.under18}`);
+      } else if (s === 'healthcare') {
+        scaleLines.push(`Category: ${state.healthcare.category} | Branches: ${state.healthcare.branches} | Beds: ${state.healthcare.beds}`);
+        if (state.healthcare.regId) scaleLines.push(`NABH/CEA ID: ${state.healthcare.regId}`);
+      } else if (s === 'hospitality') {
+        scaleLines.push(`Model: ${state.hospitality.model.toUpperCase()} | Properties: ${state.hospitality.branches}`);
+        if (state.hospitality.model !== 'fnb') scaleLines.push(`Room Keys: ${state.hospitality.keys}`);
+        if (state.hospitality.model !== 'hotel') scaleLines.push(`F&B Outlets: ${state.hospitality.outlets}`);
+        scaleLines.push(`Check-In ID: ${state.hospitality.idHandling} | Form C: ${state.hospitality.formC}`);
+      } else if (s === 'recruitment') {
+        scaleLines.push(`Recruiter Tier: T${state.recruitment.recruiterTier} | Resume DB Tier: T${state.recruitment.dbTier} | Branches: ${state.recruitment.branches}`);
+        scaleLines.push(`Models: ${state.recruitment.models.join(', ')}`);
+      }
+
+      const dpaSummary = state.startingPoint === 'full'
+        ? `${state.vendorCount} (Included in tier: ${est.includedDpas})`
+        : (state.startingPoint === 'quickkit'
+          ? `${state.vendorCount} (${state.quickKitAddDpas ? 'Optional DPAs added' : 'DPAs excluded from Quick-Kit'})`
+          : `${state.vendorCount}`);
+
+      const lines = [
+        `*ZORPHEA COMPLIANCE — DPDP READINESS INTAKE*`,
+        `----------------------------------------`,
+        `*Stream:* ${STREAMS[s].name}`,
+        `*Starting Point:* ${spTitle}`,
+        ...scaleLines.map(l => `*Scale:* ${l}`),
+        `*Workflows:* ${(state.selectedWorkflows[s] || []).join(', ') || 'None selected'}`,
+        `*External Vendors:* ${dpaSummary}`,
+        `*Existing Docs:* ${state.existingDocs.join(', ')}`,
+        state.customNotes.trim() ? `*Notes:* ${state.customNotes.trim()}` : null,
+        `----------------------------------------`,
+        `*ESTIMATE (+ Applicable Taxes)*`,
+        ...est.items.map(i => `• ${i.label}: ${i.isDiscount ? '-' + formatINR(Math.abs(i.amount)) : formatINR(i.amount)}`),
+        `*One-Time Total:* ${est.oneTimeTotal > 0 ? formatINR(est.oneTimeTotal) : '₹0 (Retainer Only)'}`,
+        est.bundleSavings > 0 ? `*Multi-Branch Savings:* ${formatINR(est.bundleSavings)}` : null,
+        est.showVdpo
+          ? `*vDPO Retainer:* ${state.vdpoBilling === 'annual' ? formatINR(est.vdpoAnnualDiscounted) + '/yr (Annual -10%)' : formatINR(est.vdpoMonthly) + '/mo'}`
+          : null,
+        `----------------------------------------`,
+        `*Note:* Operational DPDP compliance documentation & consulting (not licensed advocate services or formal legal opinions).`,
+        `----------------------------------------`,
+        `*CONTACT DETAILS*`,
+        `Org: ${c.orgName || '—'}`,
+        `Name: ${c.contactName || '—'} (${c.designation || '—'})`,
+        `Phone: ${c.phone || '—'} | Email: ${c.email || '—'}`,
+        `Location: ${c.cityState || '—'}${c.website ? ' | Web: ' + c.website : ''}`,
+        `Connect Via: ${c.connectChannel} (${c.timeSlot})`
+      ].filter(Boolean);
+
+      return lines.join('\n');
+    }
+
+    function submitWhatsApp() {
+      if (!validateContact()) return;
+      const text = encodeURIComponent(buildSummaryText());
+      window.open(`https://wa.me/917718995120?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function submitEmail() {
+      if (!validateContact()) return;
+      const subject = encodeURIComponent(`DPDP Readiness Intake — ${state.contact.orgName} (${STREAMS[state.stream].name})`);
+      const body = encodeURIComponent(buildSummaryText().replace(/\*/g, ''));
+      window.location.href = `mailto:Sales@zorphea.in?subject=${subject}&body=${body}`;
+    }
+
+    function copyIntakeSummary() {
+      const text = buildSummaryText().replace(/\*/g, '');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Intake summary copied to clipboard!');
+      } catch (e) {
+        showToast('Unable to copy automatically. Please use WhatsApp or Email.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-2');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // ==================== INITIALIZE ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyUrlParams();
+      renderStep1();
+      updateStepPills();
+      renderEstimateUI();
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
